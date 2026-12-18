@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B. Mahesh | Senior Frontend / Angular Developer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              indigo: '#6366f1',
+              cyan: '#06b6d4',
+              emerald: '#10b981',
+            }
+          },
+          animation: {
+            'blob': 'blob 8s infinite',
+            'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(30px, -40px) scale(1.08)' },
+              '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    html:not(.dark) ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6366f1;
+    }
+
+    /* Scroll reveal states */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle grid background */
+    .bg-grid-pattern {
+      background-size: 38px 38px;
+      background-image: linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+    }
+    html:not(.dark) .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+    }
+
+    /* Cursor blink for typing effect */
+    .typing-cursor::after {
+      content: '|';
+      animation: blink 0.85s step-end infinite;
+      margin-left: 2px;
+      color: #06b6d4;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Gradient text helper */
+    .text-gradient {
+      background: linear-gradient(135deg, #6366f1 0%, #06b6d4 50%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#090d1a] dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden">
+
+  <!-- Ambient Background Blobs -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute inset-0 bg-grid-pattern opacity-70"></div>
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-indigo-500/20 dark:bg-indigo-600/15 rounded-full blur-3xl animate-blob"></div>
+    <div class="absolute top-1/3 -right-32 w-96 h-96 bg-cyan-500/20 dark:bg-cyan-500/15 rounded-full blur-3xl animate-blob" style="animation-delay: 2.5s;"></div>
+    <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-emerald-500/15 dark:bg-emerald-500/10 rounded-full blur-3xl animate-blob" style="animation-delay: 5s;"></div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/70 dark:bg-[#090d1a]/75 backdrop-blur-xl border-b border-slate-200/70 dark:border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-500 p-[2px] shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-[10px] bg-white dark:bg-slate-950 flex items-center justify-center font-mono font-bold text-sm text-indigo-600 dark:text-cyan-400">
+              BM
+            </div>
+          </div>
+          <div class="hidden sm:block">
+            <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">B. Mahesh</span>
+            <span class="block text-[10px] font-mono uppercase tracking-widest text-indigo-600 dark:text-cyan-400 -mt-1">Angular Architect</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#home" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Home</a>
+          <a href="#about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">About</a>
+          <a href="#skills" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Skills</a>
+          <a href="#experience" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Experience</a>
+          <a href="#projects" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Projects</a>
+          <a href="#education" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Education</a>
+          <a href="#contact" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions: Theme Toggle & Mobile Menu Button -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="theme-toggle" aria-label="Toggle Dark Mode" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-amber-400 hover:border-indigo-400 dark:hover:border-cyan-400 flex items-center justify-center transition-all shadow-sm">
+            <i id="theme-icon" class="fa-solid fa-sun text-base"></i>
+          </button>
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5">
+            <span>Hire Me</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+          <button id="mobile-menu-btn" aria-label="Open Mobile Menu" class="md:hidden w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 flex items-center justify-center">
+            <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 pt-2 pb-5 space-y-1 shadow-xl">
+      <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800/80">Home</a>
+      <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800/80">About</a>
+      <a href="#skills" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800/80">Skills</a>
+      <a href="#experience" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800/80">Experience</a>
+      <a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800/80">Projects</a>
+      <a href="#education" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800/80">Education</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800/80">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-[92vh] flex flex-col justify-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-6 animate-fade-in-up">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-indigo-500/10 dark:bg-indigo-500/15 border border-indigo-500/25 text-indigo-700 dark:text-cyan-300 text-xs sm:text-sm font-mono font-medium">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            Available for Senior Frontend / Angular Roles
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-sm sm:text-base font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">
+              Hello World, I'm
+            </p>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+              B. Mahesh
+            </h1>
+            <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-700 dark:text-slate-200 flex flex-wrap items-center gap-2">
+              <span id="typing-text" class="text-gradient typing-cursor"></span>
+            </h2>
+          </div>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+            Senior Frontend / Angular Developer with <span class="font-semibold text-slate-900 dark:text-white">6.3+ years of experience</span> architecting scalable enterprise web applications across <span class="text-indigo-600 dark:text-cyan-400 font-medium">Banking, KYC/AI Verification, HRMS, and Telecom</span> domains.
+          </p>
+
+          <!-- Location & Quick Info -->
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <span class="inline-flex items-center gap-2">
+              <i class="fa-solid fa-location-dot text-rose-500"></i>
+              Hyderabad, Telangana, India
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <i class="fa-solid fa-phone text-emerald-500"></i>
+              +91-8328035733
+        <!-- Right Hero Card: Professional Headshot & Developer Code Snapshot -->
+        <div class="lg:col-span-5 space-y-5 animate-fade-in-up" style="animation-delay: 0.15s;">
+          <!-- Professional Portrait Frame -->
+          <div class="flex flex-col items-center">
+            <div class="relative group cursor-pointer" id="portrait-upload-trigger" title="Click to upload your portrait">
+              <div class="absolute -inset-1 rounded-3xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-500 opacity-60 blur-md group-hover:opacity-90 transition-opacity duration-500"></div>
+              <div class="relative p-1 rounded-3xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-500 shadow-2xl shadow-indigo-500/20">
+                <div class="relative w-48 h-48 sm:w-56 sm:h-56 lg:w-60 lg:h-60 rounded-[20px] overflow-hidden bg-slate-900">
+                  <!-- Sleek BM Monogram Placeholder (shown as fallback if ./profile.jpg is missing or fails to load) -->
+                  <div id="portrait-placeholder" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white select-none">
+                    <span class="text-5xl sm:text-6xl font-extrabold font-mono tracking-tight text-gradient">BM</span>
+                    <span class="mt-2 text-[11px] font-mono uppercase tracking-widest text-slate-400">B. Mahesh</span>
+                  </div>
+
+                  <!-- Deployment-ready Portrait Image (falls back to BM placeholder via onerror if ./profile.jpg is not present) -->
+                  <img
+                    id="portrait-img"
+                    src="./profile.jpg"
+                    alt="B. Mahesh - Senior Frontend / Angular Developer"
+                    onerror="this.classList.add('hidden'); document.getElementById('portrait-placeholder').classList.remove('hidden');"
+                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+
+                  <!-- Hover / Tap Upload Photo Overlay -->
+                  <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-2 text-white">
+                    <div class="w-11 h-11 rounded-full bg-white/15 border border-white/30 flex items-center justify-center">
+                      <i class="fa-solid fa-camera text-lg"></i>
+                    </div>
+                    <span class="text-xs font-semibold tracking-wide">Upload Photo</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hidden File Input -->
+              <input id="portrait-file-input" type="file" accept="image/*" class="hidden" />
+
+              <span class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-cyan-400 border border-slate-200 dark:border-slate-700 shadow-md flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Open to Opportunities
+              </span>
+            </div>
+            <p class="mt-5 text-xs font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-up-from-bracket text-[10px]"></i>
+              Click portrait to upload your photo
+            </p>
+          </div>
+              </div>
+              <span class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-cyan-400 border border-slate-200 dark:border-slate-700 shadow-md flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Open to Opportunities
+              </span>
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-2xl shadow-indigo-500/10 overflow-hidden">
+            <!-- Terminal Header -->
+            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-950/60">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              </div>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">developer.profile.ts</span>
+              <i class="fa-brands fa-angular text-rose-600 text-base"></i>
+            </div>
+            <!-- Code Content -->
+            <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+              <p><span class="text-purple-600 dark:text-purple-400">export const</span> <span class="text-blue-600 dark:text-cyan-400">engineer</span> = {</p>
+              <p class="pl-4"><span class="text-slate-500 dark:text-slate-400">name:</span> <span class="text-emerald-600 dark:text-emerald-400">'B. Mahesh'</span>,</p>
+              <p class="pl-4"><span class="text-slate-500 dark:text-slate-400">role:</span> <span class="text-emerald-600 dark:text-emerald-400">'Senior Angular Developer'</span>,</p>
+              <p class="pl-4"><span class="text-slate-500 dark:text-slate-400">experience:</span> <span class="text-amber-600 dark:text-amber-400">'6.3+ Years'</span>,</p>
+              <p class="pl-4"><span class="text-slate-500 dark:text-slate-400">location:</span> <span class="text-emerald-600 dark:text-emerald-400">'Hyderabad, India'</span>,</p>
+              <p class="pl-4"><span class="text-slate-500 dark:text-slate-400">coreStack:</span> [</p>
+              <p class="pl-8"><span class="text-emerald-600 dark:text-emerald-400">'Angular 7–18'</span>, <span class="text-emerald-600 dark:text-emerald-400">'React.js'</span>, <span class="text-emerald-600 dark:text-emerald-400">'TypeScript'</span>,</p>
+              <p class="pl-8"><span class="text-emerald-600 dark:text-emerald-400">'RxJS'</span>, <span class="text-emerald-600 dark:text-emerald-400">'NgRx'</span>, <span class="text-emerald-600 dark:text-emerald-400">'PrimeNG'</span>,</p>
+              <p class="pl-8"><span class="text-emerald-600 dark:text-emerald-400">'AG-Grid'</span>, <span class="text-emerald-600 dark:text-emerald-400">'D3.js'</span>, <span class="text-emerald-600 dark:text-emerald-400">'GraphQL'</span></p>
+              <p class="pl-4">],</p>
+              <p class="pl-4"><span class="text-slate-500 dark:text-slate-400">aiWorkflow:</span> <span class="text-indigo-600 dark:text-indigo-400">true</span>, <span class="text-slate-400">// Copilot, Cursor, Claude</span></p>
+              <p class="pl-4"><span class="text-slate-500 dark:text-slate-400">passion:</span> <span class="text-emerald-600 dark:text-emerald-400">'Scalable Enterprise UIs'</span></p>
+              <p>};</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-14 lg:mt-20">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/60 backdrop-blur-md p-5 sm:p-6 hover:border-indigo-500/50 transition-all group shadow-sm">
+          <div class="text-3xl sm:text-4xl font-extrabold text-gradient">6.3+</div>
+          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">Years Experience</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/60 backdrop-blur-md p-5 sm:p-6 hover:border-cyan-500/50 transition-all group shadow-sm">
+          <div class="text-3xl sm:text-4xl font-extrabold text-gradient">6</div>
+          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">Enterprise Projects</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/60 backdrop-blur-md p-5 sm:p-6 hover:border-emerald-500/50 transition-all group shadow-sm">
+          <div class="text-3xl sm:text-4xl font-extrabold text-gradient">500+</div>
+          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">KYC Docs Supported</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/60 backdrop-blur-md p-5 sm:p-6 hover:border-indigo-500/50 transition-all group shadow-sm">
+          <div class="text-3xl sm:text-4xl font-extrabold text-gradient">10,000+</div>
+          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">Logs Analyzed</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / PROFESSIONAL SUMMARY SECTION -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="reveal">
+        <div class="flex flex-col items-center text-center mb-12">
+          <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-indigo-600 dark:text-cyan-400 font-semibold">About Me</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Professional Summary</h2>
+          <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500"></div>
+        </div>
+
+        <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 backdrop-blur-xl p-6 sm:p-10 shadow-xl shadow-slate-900/5 dark:shadow-indigo-950/20">
+          <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed sm:leading-loose">
+            Senior Frontend / Angular Developer with <strong class="text-slate-900 dark:text-white">6.3+ years of experience</strong> architecting and delivering scalable enterprise web applications across <strong class="text-indigo-600 dark:text-cyan-400">Banking, KYC/AI Verification, HRMS, and Telecom</strong> domains. Deep expertise in <strong class="text-slate-900 dark:text-white">Angular (v7–v18), TypeScript, RxJS, NgRx, PrimeNG, Angular Material, AG-Grid, and D3.js</strong>, with a strong track record of building high-volume data-driven UIs, RESTful API/GraphQL integrations, and automated testing (Robot Framework). Experienced in Agile/SCRUM delivery, client scoping, effort estimation, and leveraging AI-assisted development tools to accelerate feature delivery, refactoring, and code quality across large cross-functional engineering teams.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 pt-8 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-cubes text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 dark:text-white">Enterprise Architecture</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Modular, lazy-loaded Angular apps, custom directives, interceptors, and reusable UI libraries.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-chart-line text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 dark:text-white">Data-Driven UIs</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">High-volume AG-Grid &amp; PrimeNG tables, interactive D3.js visualizations, and real-time RxJS streams.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 dark:text-white">AI-Accelerated Delivery</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Leveraging GitHub Copilot, Cursor, Claude Code, Gemini AI, and ChatGPT for quality and speed.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL EXPERTISE / SKILLS SECTION -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="reveal">
+        <div class="flex flex-col items-center text-center mb-12">
+          <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-indigo-600 dark:text-cyan-400 font-semibold">Technical Arsenal</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Technical Expertise</h2>
+          <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500"></div>
+        </div>
+
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Populated cleanly via JS for maintainability -->
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE TIMELINE SECTION -->
+    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+      <div class="reveal">
+        <div class="flex flex-col items-center text-center mb-14">
+          <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-indigo-600 dark:text-cyan-400 font-semibold">Career Journey</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Experience Timeline</h2>
+          <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500"></div>
+        </div>
+
+        <div class="relative border-l-2 border-indigo-500/30 dark:border-cyan-500/30 ml-4 sm:ml-6 space-y-8">
+          <!-- Timeline Item 1 -->
+          <div class="relative pl-8 sm:pl-10 group">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-indigo-500/20 group-hover:scale-125 transition-transform"></span>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 backdrop-blur-md p-6 hover:border-indigo-500/50 transition-all shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Senior Software Engineer</h3>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 w-fit">
+                  Jul 2025 – Apr 2026
+                </span>
+              </div>
+              <p class="mt-1 text-indigo-600 dark:text-cyan-400 font-medium text-sm sm:text-base">
+                <i class="fa-regular fa-building mr-1.5"></i> Agree Ya Solutions India Pvt. Ltd.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2 -->
+          <div class="relative pl-8 sm:pl-10 group">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-cyan-500/20 group-hover:scale-125 transition-transform"></span>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 backdrop-blur-md p-6 hover:border-cyan-500/50 transition-all shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Senior Software Engineer</h3>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 w-fit">
+                  Aug 2024 – Apr 2025
+                </span>
+              </div>
+              <p class="mt-1 text-indigo-600 dark:text-cyan-400 font-medium text-sm sm:text-base">
+                <i class="fa-regular fa-building mr-1.5"></i> Coforge Limited, Hyderabad
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 3 -->
+          <div class="relative pl-8 sm:pl-10 group">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-indigo-500/20 group-hover:scale-125 transition-transform"></span>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 backdrop-blur-md p-6 hover:border-indigo-500/50 transition-all shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Senior Software Developer</h3>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 w-fit">
+                  Apr 2023 – Aug 2024
+                </span>
+              </div>
+              <p class="mt-1 text-indigo-600 dark:text-cyan-400 font-medium text-sm sm:text-base">
+                <i class="fa-regular fa-building mr-1.5"></i> Onpassive Technologies Pvt. Ltd., Hyderabad
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 4 -->
+          <div class="relative pl-8 sm:pl-10 group">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-cyan-500/20 group-hover:scale-125 transition-transform"></span>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 backdrop-blur-md p-6 hover:border-cyan-500/50 transition-all shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Senior Software Developer</h3>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 w-fit">
+                  Dec 2019 – Mar 2023
+                </span>
+              </div>
+              <p class="mt-1 text-indigo-600 dark:text-cyan-400 font-medium text-sm sm:text-base">
+                <i class="fa-regular fa-building mr-1.5"></i> Nokia Solutions Networks <span class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-normal">(Payroll: GNAP Service Pvt. Ltd.)</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 5 -->
+          <div class="relative pl-8 sm:pl-10 group">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20 group-hover:scale-125 transition-transform"></span>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 backdrop-blur-md p-6 hover:border-emerald-500/50 transition-all shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Associate Software Engineer</h3>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 w-fit">
+                  Aug 2019 – Dec 2019
+                </span>
+              </div>
+              <p class="mt-1 text-indigo-600 dark:text-cyan-400 font-medium text-sm sm:text-base">
+                <i class="fa-regular fa-building mr-1.5"></i> Planfirma Technologies Pvt. Ltd., Bangalore
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY PROJECTS SECTION -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="reveal">
+        <div class="flex flex-col items-center text-center mb-10">
+          <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-indigo-600 dark:text-cyan-400 font-semibold">Portfolio Showcase</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Key Enterprise Projects</h2>
+          <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500"></div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="project-filters">
+          <button data-filter="All" class="filter-btn active px-5 py-2 rounded-full text-sm font-semibold transition-all bg-gradient-to-r from-indigo-600 to-cyan-600 text-white shadow-md shadow-indigo-500/25">All</button>
+          <button data-filter="Banking" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400">Banking</button>
+          <button data-filter="KYC/AI" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400">KYC/AI</button>
+          <button data-filter="HRMS" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400">HRMS</button>
+          <button data-filter="Telecom" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400">Telecom</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+      <div class="reveal">
+        <div class="flex flex-col items-center text-center mb-12">
+          <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-indigo-600 dark:text-cyan-400 font-semibold">Academic Background</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Education</h2>
+          <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 backdrop-blur-md p-6 sm:p-8 hover:border-indigo-500/50 transition-all shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-5">
+                <i class="fa-solid fa-graduation-cap text-xl"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">Master of Computer Applications (MCA)</h3>
+              <p class="mt-2 text-slate-600 dark:text-slate-300 font-medium">Osmania University</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-sm font-mono">
+              <span class="text-slate-500 dark:text-slate-400"><i class="fa-regular fa-calendar mr-1.5"></i>2017</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold">Score: 77%</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 backdrop-blur-md p-6 sm:p-8 hover:border-cyan-500/50 transition-all shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-5">
+                <i class="fa-solid fa-user-graduate text-xl"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">Bachelor of Science (B.Sc.) in Computer Applications</h3>
+              <p class="mt-2 text-slate-600 dark:text-slate-300 font-medium">Satavahana University</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-sm font-mono">
+              <span class="text-slate-500 dark:text-slate-400"><i class="fa-regular fa-calendar mr-1.5"></i>2014</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold">Score: 80%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+      <div class="reveal">
+        <div class="flex flex-col items-center text-center mb-12">
+          <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-indigo-600 dark:text-cyan-400 font-semibold">Get In Touch</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Contact Me</h2>
+          <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500"></div>
+          <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-xl">
+            Open to discussing Senior Angular / Frontend architecture opportunities, enterprise consulting, or collaborative projects.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Email Card -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 backdrop-blur-md p-6 flex flex-col items-center text-center gap-3 hover:border-indigo-500/50 transition-all shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-envelope text-xl"></i>
+            </div>
+            <div class="min-w-0 w-full">
+              <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</p>
+              <a href="mailto:maheshagreeyaa@gmail.com" class="mt-1 text-sm font-semibold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-cyan-400 truncate block">maheshagreeyaa@gmail.com</a>
+            </div>
+            <button id="copy-email-btn" title="Copy Email" class="mt-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-500 hover:text-white transition-colors">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <!-- Phone Card -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 backdrop-blur-md p-6 flex flex-col items-center text-center gap-3 hover:border-emerald-500/50 transition-all shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-phone text-xl"></i>
+            </div>
+            <div>
+              <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Phone</p>
+              <a href="tel:+918328035733" class="mt-1 text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 block">+91-8328035733</a>
+            </div>
+          </div>
+
+          <!-- Location Card -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 backdrop-blur-md p-6 flex flex-col items-center text-center gap-3 hover:border-rose-500/50 transition-all shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-location-dot text-xl"></i>
+            </div>
+            <div>
+              <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Location</p>
+              <p class="mt-1 text-sm sm:text-base font-semibold text-slate-900 dark:text-white">Hyderabad, Telangana, India</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white/60 dark:bg-slate-950/60 backdrop-blur-md py-8 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600 dark:text-slate-400">
+      <p>&copy; <span id="year"></span> <strong class="text-slate-900 dark:text-white">B. Mahesh</strong>. Senior Frontend / Angular Developer.</p>
+      <div class="flex items-center gap-4">
+        <a href="mailto:maheshagreeyaa@gmail.com" class="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors" aria-label="Email"><i class="fa-solid fa-envelope text-lg"></i></a>
+        <a href="tel:+918328035733" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors" aria-label="Phone"><i class="fa-solid fa-phone text-lg"></i></a>
+        <a href="#home" class="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-lg"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl p-6 sm:p-8 animate-fade-in-up">
+      <button id="close-modal-btn" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-rose-500 hover:text-white flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div id="modal-body" class="space-y-5">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[110] transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200 text-sm font-medium">
+    <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600 text-lg"></i>
+    <span id="toast-message">Action completed!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA: Technical Expertise (Exact from Resume)
+    // =========================================================================
+    const skillCategories = [
+      {
+        title: "Frontend / UI Frameworks",
+        icon: "fa-brands fa-angular",
+        color: "text-rose-500 bg-rose-500/10",
+        skills: ["Angular (18/17/16/13/10/9/8/7)", "React.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "SASS/SCSS", "CSS-Flexbox", "Bootstrap 4"]
+      },
+      {
+        title: "UI Libraries & Data Viz",
+        icon: "fa-solid fa-chart-pie",
+        color: "text-indigo-500 bg-indigo-500/10",
+        skills: ["PrimeNG", "Angular Material", "AG-Grid", "D3.js", "Chart.js", "NgRx", "RxJS"]
+      },
+      {
+        title: "AI-Assisted Development",
+        icon: "fa-solid fa-robot",
+        color: "text-cyan-500 bg-cyan-500/10",
+        skills: ["GitHub Copilot", "Cursor", "Claude & Claude Code", "Gemini AI", "ChatGPT"]
+      },
+      {
+        title: "APIs & Data Integration",
+        icon: "fa-solid fa-network-wired",
+        color: "text-emerald-500 bg-emerald-500/10",
+        skills: ["RESTful Web Services", "GraphQL (Apollo)", "WebSockets", "JSON"]
+      },
+      {
+        title: "Testing & Automation",
+        icon: "fa-solid fa-vial-circle-check",
+        color: "text-amber-500 bg-amber-500/10",
+        skills: ["Robot Framework (Selenium Library)", "Angular Unit Testing"]
+      },
+      {
+        title: "Version Control & Tools",
+        icon: "fa-solid fa-toolbox",
+        color: "text-purple-500 bg-purple-500/10",
+        skills: ["GitHub", "GitLab", "Angular CLI", "VS Code", "Sublime Text", "Postman", "Figma", "Webpack", "npm"]
+      },
+      {
+        title: "Process & Management",
+        icon: "fa-solid fa-diagram-project",
+        color: "text-sky-500 bg-sky-500/10",
+        skills: ["Agile (SCRUM)", "SDLC", "JIRA", "MS-Excel", "MS-Office"]
+      },
+      {
+        title: "Operating Systems",
+        icon: "fa-solid fa-laptop-code",
+        color: "text-teal-500 bg-teal-500/10",
+        skills: ["Windows 10/11", "macOS"]
+      }
+    ];
+
+    // =========================================================================
+    // DATA: Key Projects (Exact from Resume)
+    // =========================================================================
+    const projects = [
+      {
+        id: 1,
+        title: "BDO Online Banking",
+        subtitle: "Retail & Corporate Banking Platform",
+        period: "Aug 2025 – Apr 2026",
+        domain: "Banking",
+        filterTag: "Banking",
+        team: "30",
+        role: "Senior Software Engineer",
+        tech: ["Angular 16", "TypeScript", "PrimeNG", "SCSS/CSS", "HTML5", "RESTful APIs", "GitHub"],
+        summary: "Secure retail and corporate banking workflows (funds transfers, bill payments, real-time transaction dashboards), reusable components, custom directives, HTTP interceptors, MFA flows, PrimeNG/BB tables, and AI-assisted coding workflows.",
+        highlights: [
+          "Engineered secure, responsive retail and corporate banking workflows including funds transfers, bill payments, and real-time transaction dashboards within a 30-member Agile engineering team.",
+          "Architected reusable Angular components, custom directives, HTTP interceptors, and modular services to standardize multi-factor authentication (MFA) flows.",
+          "Built high-performance, filterable, and sortable data tables using PrimeNG/BB tables integrated with RESTful APIs.",
+          "Leveraged AI-assisted coding workflows (GitHub Copilot, Cursor, Claude Code, Gemini AI, and ChatGPT) to accelerate component scaffolding, debugging, and unit tests."
+        ]
+      },
+      {
+        id: 2,
+        title: "OVERIFY – AI-Powered KYC Platform",
+        subtitle: "Global Document Verification & Biometrics",
+        period: "Aug 2024 – Mar 2025",
+        domain: "KYC/AI",
+        filterTag: "KYC/AI",
+        team: "8",
+        role: "Senior Software Engineer",
+        tech: ["Angular 16", "TypeScript", "PrimeNG", "SCSS/CSS", "HTML5", "RESTful APIs", "GitLab"],
+        summary: "Supporting 500+ document types across 242 countries with 90%+ verification accuracy, biometric and OCR data extraction flows, and real-time document verification statuses.",
+        highlights: [
+          "Developed frontend modules for an AI-driven KYC verification platform supporting 500+ document types across 242 countries with 90%+ verification accuracy.",
+          "Built reusable components, custom pipes, directives, and lazy-loaded routing modules to streamline complex biometric and OCR data extraction user flows.",
+          "Integrated RESTful backend APIs to display real-time document verification statuses and exception alerts."
+        ]
+      },
+      {
+        id: 3,
+        title: "O-Staff – Enterprise HRMS Portal",
+        subtitle: "End-to-End HR Management Suite",
+        period: "Apr 2023 – Jul 2024",
+        domain: "HRMS",
+        filterTag: "HRMS",
+        team: "12",
+        role: "Senior Software Developer",
+        tech: ["Angular 13", "TypeScript", "AG-Grid", "Angular Material", "Bootstrap", "SCSS", "C#.NET", "SQL", "RESTful APIs", "JIRA", "GitLab"],
+        summary: "End-to-end HR modules (onboarding, leave tracking, performance appraisals, payroll integration) with high-volume interactive AG-Grid tables.",
+        highlights: [
+          "Built end-to-end HR management modules including employee onboarding, leave tracking, performance appraisals, and payroll integration.",
+          "Implemented high-volume, interactive data grids using AG-Grid with advanced filtering, sorting, and pagination for HR administrators.",
+          "Delivered responsive UI layouts using Angular Material, CSS Flexbox, and Bootstrap, seamlessly consuming C#.NET RESTful APIs."
+        ]
+      },
+      {
+        id: 4,
+        title: "AI/ML SPS – Smart Scheduling",
+        subtitle: "Nokia Telecom Platform",
+        period: "Aug 2022 – Mar 2023",
+        domain: "Telecom/AI",
+        filterTag: "Telecom",
+        team: "3",
+        role: "Developer",
+        tech: ["Angular 9", "TypeScript", "RxJS", "D3.js", "Angular Material", "Bootstrap", "SCSS", "Python/Django", "PostgreSQL", "Webpack", "Airflow", "GitLab"],
+        summary: "Superadmin GUI modules, interactive maps and D3.js visualizations, and RxJS async streams for deployment scheduling.",
+        highlights: [
+          "Developed superadmin GUI modules to manage deployment milestones, project configurations, and role-based view permissions.",
+          "Built reusable Angular components, directives, services, and pipes; managed asynchronous data streams using RxJS operators.",
+          "Created interactive maps and data visualizations using D3.js integrated with RESTful APIs and supported by Angular unit tests."
+        ]
+      },
+      {
+        id: 5,
+        title: "NDP AI/ML SSA – Smart Site Analyser",
+        subtitle: "Nokia Field Engineering Suite",
+        period: "Sep 2020 – Mar 2022",
+        domain: "Telecom/AI",
+        filterTag: "Telecom",
+        team: "3",
+        role: "Developer",
+        tech: ["Angular 9", "TypeScript", "RxJS", "D3.js", "Angular Material", "Bootstrap", "SCSS", "Python/Django", "PostgreSQL", "Webpack", "Airflow", "GitLab"],
+        summary: "AI/ML site inventory and checklist prechecks, plus interactive site image slide views with create/update/draw/delete for equipment management.",
+        highlights: [
+          "Built frontend workflows enabling GDC and field engineers to execute AI/ML use cases (site inventory and checklist prechecks).",
+          "Implemented interactive site image slide views with create, update, draw, and delete functionalities for equipment management directly in the browser.",
+          "Delivered D3.js visualizations, RxJS-driven state flows, unit test cases, and wireframe defect fixes."
+        ]
+      },
+      {
+        id: 6,
+        title: "ALICE – Automatic Log Analytics Information",
+        subtitle: "Nokia Centralized Log Analytics",
+        period: "Dec 2019 – Sep 2020",
+        domain: "Telecom/Analytics",
+        filterTag: "Telecom",
+        team: "6",
+        role: "Developer",
+        tech: ["Angular 9", "TypeScript", "Reactive Forms", "GraphQL (Apollo)", "WebSockets", "Robot Framework", "Python/Django", "PostgreSQL", "GitLab"],
+        summary: "Centralized log analysis UI handling 10,000+ documents and 700 MB diagnostic bundles, custom parser/rule builders, split-screen comparison views, UAM, and automated tests with Robot Framework.",
+        highlights: [
+          "Built a centralized log analysis UI capable of handling 10,000+ documents and uploading diagnostic bundles up to 700 MB using modular architecture and Lazy Loading.",
+          "Developed custom parser/rule builders with Reactive Forms, split-screen data comparison views, and User Access Management (UAM) modules.",
+          "Integrated WebSockets and Apollo GraphQL endpoints for anomaly search, and authored automated test scripts using Robot Framework (Selenium Library)."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // RENDER: Skills Grid
+    // =========================================================================
+    const skillsGrid = document.getElementById('skills-grid');
+    skillCategories.forEach(cat => {
+      const card = document.createElement('div');
+      card.className = 'rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 backdrop-blur-md p-5 hover:border-indigo-500/50 transition-all shadow-sm flex flex-col';
+      card.innerHTML = `
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl ${cat.color} flex items-center justify-center shrink-0">
+            <i class="${cat.icon} text-lg"></i>
+          </div>
+          <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">${cat.title}</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${cat.skills.map(skill => `
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">
+              ${skill}
+            </span>
+          `).join('')}
+        </div>
+      `;
+      skillsGrid.appendChild(card);
+    });
+
+    // =========================================================================
+    // RENDER: Projects Grid with Filtering
+    // =========================================================================
+    const projectsGrid = document.getElementById('projects-grid');
+
+    function renderProjects(filter = 'All') {
+      const filtered = filter === 'All'
+        ? projects
+        : projects.filter(p => p.filterTag === filter);
+
+      projectsGrid.innerHTML = filtered.map(p => `
+        <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 backdrop-blur-md p-6 hover:border-indigo-500/60 dark:hover:border-cyan-400/60 transition-all duration-300 hover:-translate-y-1 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 border border-indigo-500/20">
+                ${p.domain}
+              </span>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                <i class="fa-solid fa-users mr-1"></i>Team: ${p.team}
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-400 transition-colors">
+              ${p.title}
+            </h3>
+            <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1 mb-3">${p.period}</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4 line-clamp-3">
+              ${p.summary}
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${p.tech.slice(0, 5).map(t => `
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  ${t}
+                </span>
+              `).join('')}
+              ${p.tech.length > 5 ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-indigo-500/10 text-indigo-600 dark:text-cyan-400">+${p.tech.length - 5} more</span>` : ''}
+            </div>
+          </div>
+
+          <button onclick="openProjectModal(${p.id})" class="w-full py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-gradient-to-r hover:from-indigo-600 hover:to-cyan-600 hover:text-white hover:border-transparent transition-all flex items-center justify-center gap-2">
+            <span>View Project Details</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </button>
+        </article>
+      `).join('');
+    }
+
+    renderProjects('All');
+
+    // Filter button listeners
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400';
+        });
+        btn.className = 'filter-btn active px-5 py-2 rounded-full text-sm font-semibold transition-all bg-gradient-to-r from-indigo-600 to-cyan-600 text-white shadow-md shadow-indigo-500/25';
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // =========================================================================
+    // MODAL: Project Details
+    // =========================================================================
+    const modal = document.getElementById('project-modal');
+    const modalBody = document.getElementById('modal-body');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    window.openProjectModal = function(id) {
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
+      modalBody.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 pr-8">
+          <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 border border-indigo-500/20">${p.domain}</span>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${p.period}</span>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">Team Size: ${p.team}</span>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold text-slate-900 dark:text-white">${p.title}</h3>
+          <p class="text-sm font-medium text-indigo-600 dark:text-cyan-400 mt-1">Role: ${p.role}</p>
+        </div>
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Key Contributions</h4>
+          <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            ${p.highlights.map(h => `
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-check text-emerald-500 mt-1 shrink-0"></i>
+                <span>${h}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Technologies Used</h4>
+          <div class="flex flex-wrap gap-2">
+            ${p.tech.map(t => `
+              <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">${t}</span>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // =========================================================================
+    // TYPING EFFECT
+    // =========================================================================
+    const phrases = [
+      "Senior Frontend / Angular Developer",
+      "6.3+ Years Enterprise Experience",
+      "RxJS • NgRx • PrimeNG • AG-Grid",
+      "AI-Assisted Engineering Enthusiast"
+    ];
+    let phraseIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById('typing-text');
+
+    function typeLoop() {
+      const current = phrases[phraseIdx];
+      if (!isDeleting) {
+        typingEl.textContent = current.substring(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1800);
+          return;
+        }
+      } else {
+        typingEl.textContent = current.substring(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          isDeleting = false;
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+        }
+      }
+      setTimeout(typeLoop, isDeleting ? 40 : 70);
+    }
+    typeLoop();
+
+    // =========================================================================
+    // THEME TOGGLE (Dark / Light)
+    // =========================================================================
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const htmlEl = document.documentElement;
+
+    function updateThemeIcon() {
+      if (htmlEl.classList.contains('dark')) {
+        themeIcon.className = 'fa-solid fa-sun text-base text-amber-400';
+      } else {
+        themeIcon.className = 'fa-solid fa-moon text-base text-indigo-600';
+      }
+    }
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      updateThemeIcon();
+    });
+    updateThemeIcon();
+
+    // =========================================================================
+    // MOBILE MENU
+    // =========================================================================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      mobileMenuIcon.className = mobileMenu.classList.contains('hidden')
+        ? 'fa-solid fa-bars text-lg'
+        : 'fa-solid fa-xmark text-lg';
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.className = 'fa-solid fa-bars text-lg';
+      });
+    });
+
+    // =========================================================================
+    // TOAST HELPER
+    // =========================================================================
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    let toastTimer;
+
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      }, 3200);
+    }
+
+    // Copy Email Button (iframe-safe execCommand fallback)
+    document.getElementById('copy-email-btn').addEventListener('click', () => {
+      const email = 'maheshagreeyaa@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Email copied to clipboard!');
+    });
+
+    // =========================================================================
+    // PORTRAIT UPLOAD & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const PORTRAIT_STORAGE_KEY = 'b_mahesh_portfolio_portrait';
+    const portraitTrigger = document.getElementById('portrait-upload-trigger');
+    const portraitFileInput = document.getElementById('portrait-file-input');
+    const portraitImg = document.getElementById('portrait-img');
+    const portraitPlaceholder = document.getElementById('portrait-placeholder');
+
+    function applyPortrait(dataUrl) {
+      if (dataUrl) {
+        portraitImg.src = dataUrl;
+        portraitImg.classList.remove('hidden');
+        portraitPlaceholder.classList.add('hidden');
+      } else {
+        portraitImg.src = './profile.jpg';
+        portraitImg.classList.remove('hidden');
+        portraitPlaceholder.classList.add('hidden');
+      }
+    }
+
+    // Load saved portrait from localStorage on page load (overrides ./profile.jpg if user uploaded one)
+    try {
+      const savedPortrait = localStorage.getItem(PORTRAIT_STORAGE_KEY);
+      if (savedPortrait) applyPortrait(savedPortrait);
+    } catch (err) {
+      console.warn('Unable to read portrait from localStorage:', err);
+    }
+
+    // Trigger hidden file input on click
+    portraitTrigger.addEventListener('click', () => {
+      portraitFileInput.click();
+    });
+
+    // Handle file selection and save as Data URL
+    portraitFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a valid image file.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const dataUrl = event.target.result;
+        applyPortrait(dataUrl);
+        try {
+          localStorage.setItem(PORTRAIT_STORAGE_KEY, dataUrl);
+          showToast('Portrait updated & saved!');
+        } catch (err) {
+          showToast('Portrait updated for this session.');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // =========================================================================
+    // SCROLL REVEAL OBSERVER
+    // =========================================================================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Current Year in Footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
